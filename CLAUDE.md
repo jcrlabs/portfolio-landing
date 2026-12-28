@@ -6,7 +6,7 @@
 
 ## Qué es esto
 
-Landing principal del portfolio. Muestra todos los proyectos con status en tiempo real
+Landing principal del portfolio. Muestra las apps en producción con status en tiempo real
 vía ISR (revalidate: 60s). Next.js 16.2 con App Router, Framer Motion, Tailwind v4.
 
 ## Stack
@@ -19,18 +19,19 @@ vía ISR (revalidate: 60s). Next.js 16.2 con App Router, Framer Motion, Tailwind
 
 ```
 app/
-├── page.tsx           # Server component: ISR + bento grid
-├── layout.tsx         # Root layout, Inter + JetBrains Mono fonts
-└── globals.css        # Tailwind v4, noise grain, orbs, card-glow
+├── page.tsx           # Server component: ISR, lee /healthz del gateway (estado + latencia)
+├── layout.tsx         # Root layout, Geist + Geist Mono + Instrument Serif
+└── globals.css        # Tailwind v4, tokens (ink/paper/signal), grain, grid, spotlight
 components/
-├── Nav.tsx            # Floating nav con blur scroll
-├── Hero.tsx           # Full-height hero, gradient heading, CTAs, stats
-├── ProjectGrid.tsx    # Bento grid (col-span-2 para featured)
-├── ProjectCard.tsx    # Glassmorphism card con mouse-tracking glow
-├── About.tsx          # Stack agrupado + bio
-└── Footer.tsx         # Minimal footer
+├── Nav.tsx            # Nav flotante tipo píldora
+├── Hero.tsx           # Titular, CTAs, StatusBoard y ticker de stack
+├── StatusBoard.tsx    # Estado en producción por app
+├── Work.tsx           # Casos destacados con preview en vivo (iframe escalado)
+├── Platform.tsx       # Release path GitOps + observabilidad/seguridad/IaC
+├── About.tsx          # Bio, contacto y toolbox
+└── Footer.tsx         # CTA final
 lib/
-└── projects.ts        # PROJECTS array, apiUrl via GATEWAY_URL env
+└── projects.ts        # PROJECTS (inventory, barber); el id coincide con la ruta del gateway
 ```
 
 ## Variable de entorno

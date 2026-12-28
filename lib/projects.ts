@@ -1,69 +1,59 @@
-export type ProjectStatus = "live" | "wip" | "planned"
-
 export interface Project {
   id: string
+  index: string
   name: string
+  tagline: string
   description: string
+  highlights: string[]
   url: string
-  apiUrl: string
+  logo: string
   stack: string[]
-  status: ProjectStatus
-  repo: string
+  // Accent colour used for the card glow, dot and links
+  accent: string
+  // Optional endpoint returning { token } for a read-only demo session in the preview
+  demoApi?: string
 }
 
 // GATEWAY_URL is injected per environment via Helm values → K8s env var
 // Falls back to prod for local development
-const GATEWAY = process.env.GATEWAY_URL ?? "https://portfolio-api.jcrlabs.net"
+export const GATEWAY = process.env.GATEWAY_URL ?? "https://portfolio-api.jcrlabs.net"
+
+const INVENTORY_API = process.env.NEXT_PUBLIC_INVENTORY_API_URL ?? "https://invent-back.jcrlabs.net"
 
 export const PROJECTS: Project[] = [
   {
     id: "inventory",
+    index: "01",
     name: "Electroteca",
-    description: "Sistema de gestión de reparaciones de electrónica con JWT auth, RBAC por roles, upload de imágenes en MinIO y panel de estadísticas en tiempo real",
+    tagline: "Repair-shop management for an electronics workshop.",
+    description:
+      "Tracks every device from intake to pickup: customers, repair tickets, parts, photos and live stats. Used daily by a real workshop.",
+    highlights: [
+      "JWT auth with role-based access per employee",
+      "Image uploads to MinIO with signed URLs",
+      "Search by contact, status and device across thousands of tickets",
+    ],
     url: "https://electroteca.jcrlabs.net",
-    apiUrl: `${GATEWAY}/api/inventory/api/health`,
+    logo: "/electroteca-logo.svg",
     stack: ["Go", "React", "PostgreSQL", "MinIO"],
-    status: "live",
-    repo: "github.com/jonathanCaamano/inventory-back",
+    accent: "#f5a524",
+    demoApi: `${INVENTORY_API}/api/v1/auth/demo`,
   },
   {
-    id: "blog",
-    name: "Blog CMS",
-    description: "CMS con ingestión RSS automática de fuentes CNCF/K8s",
-    url: "https://tech-blog.jcrlabs.net",
-    apiUrl: `${GATEWAY}/api/blog/api/health`,
-    stack: ["NestJS", "MongoDB", "GraphQL", "Next.js"],
-    status: "live",
-    repo: "github.com/jonathanCaamano/blog-cms-back",
-  },
-  {
-    id: "dashboard",
-    name: "K8s Dashboard",
-    description: "Monitorización del cluster en tiempo real con client-go",
-    url: "https://dashboard.jcrlabs.net",
-    apiUrl: `${GATEWAY}/api/devops/api/health`,
-    stack: ["Go", "client-go", "React", "Redis"],
-    status: "planned",
-    repo: "github.com/jonathanCaamano/k8s-dashboard",
-  },
-  {
-    id: "chat",
-    name: "Chat",
-    description: "Chat en tiempo real con WebSockets y Redis pub/sub",
-    url: "https://chat.jcrlabs.net",
-    apiUrl: `${GATEWAY}/api/chat/api/health`,
-    stack: ["Go", "WebSockets", "Redis", "React"],
-    status: "live",
-    repo: "github.com/jonathanCaamano/chat-back",
-  },
-  {
-    id: "fincontrol",
-    name: "FinControl",
-    description: "App de finanzas personales con cuentas multi-divisa, presupuestos por categoría, informes P&L y flujo de caja, transacciones programadas e importación de extractos",
-    url: "https://fincontrol.jcrlabs.net",
-    apiUrl: `${GATEWAY}/api/fin/api/health`,
-    stack: ["NestJS", "PostgreSQL", "React", "i18n"],
-    status: "wip",
-    repo: "github.com/jonathanCaamano/fincontrol-back",
+    id: "barber",
+    index: "02",
+    name: "Edgar Barber",
+    tagline: "Online booking for a neighbourhood barbershop.",
+    description:
+      "Customers pick a service, a barber and a free slot; the shop gets notified instantly and runs its agenda from an admin panel.",
+    highlights: [
+      "Double bookings made impossible with a Postgres exclusion constraint",
+      "Google sign-in with PKCE and rotating refresh tokens",
+      "Telegram and email reminders, installable as a PWA",
+    ],
+    url: "https://edgarbarber.jcrlabs.net",
+    logo: "/edgar-barber-logo.svg",
+    stack: ["Go", "Gin", "React", "PostgreSQL"],
+    accent: "#c9a36a",
   },
 ]

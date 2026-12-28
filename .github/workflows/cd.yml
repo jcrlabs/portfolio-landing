@@ -35,7 +35,6 @@ jobs:
           SHA=$(git rev-parse --short HEAD)
           docker build \
             --build-arg NEXT_PUBLIC_INVENTORY_API_URL=${{ vars.NEXT_PUBLIC_INVENTORY_API_URL }} \
-            --build-arg NEXT_PUBLIC_CHAT_API_URL=${{ vars.NEXT_PUBLIC_CHAT_API_URL }} \
             -t $REGISTRY/$IMAGE:develop-$SHA .
           docker push $REGISTRY/$IMAGE:develop-$SHA
           echo "SHA=$SHA" >> $GITHUB_ENV
@@ -71,7 +70,6 @@ jobs:
         run: |
           docker build \
             --build-arg NEXT_PUBLIC_INVENTORY_API_URL=${{ vars.NEXT_PUBLIC_INVENTORY_API_URL }} \
-            --build-arg NEXT_PUBLIC_CHAT_API_URL=${{ vars.NEXT_PUBLIC_CHAT_API_URL }} \
             -t $REGISTRY/$IMAGE:$VERSION .
           docker push $REGISTRY/$IMAGE:$VERSION
 
