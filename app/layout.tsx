@@ -2,16 +2,16 @@ import type { Metadata, Viewport } from "next"
 import "./globals.css"
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#0b0b0a",
 }
 
 export const metadata: Metadata = {
-  title: "Jonathan Caamano — Portfolio",
-  description: "Backend Engineer · Platform · Kubernetes · Go · jcrlabs.net",
+  title: "Jonathan Caamaño — jcrlabs",
+  description: "Backend engineer. I build software that runs in production on my own Kubernetes cluster.",
   metadataBase: new URL("https://home.jcrlabs.net"),
   openGraph: {
-    title: "Jonathan Caamano — Portfolio",
-    description: "Backend Engineer · Platform · Kubernetes · Go",
+    title: "Jonathan Caamaño — jcrlabs",
+    description: "Backend engineer · Go · Kubernetes · GitOps",
     url: "https://home.jcrlabs.net",
     siteName: "jcrlabs",
     locale: "en_US",
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jonathan Caamano — Portfolio",
-    description: "Backend Engineer · Platform · Kubernetes · Go",
+    title: "Jonathan Caamaño — jcrlabs",
+    description: "Backend engineer · Go · Kubernetes · GitOps",
   },
   robots: { index: true, follow: true },
   icons: {
@@ -37,11 +37,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans">{children}</body>
+      <body>{children}</body>
     </html>
   )
 }
